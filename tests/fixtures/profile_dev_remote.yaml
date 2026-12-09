@@ -1,0 +1,321 @@
+# TEST FIXTURE: a fictional remote software developer based in Tunis (no real person).
+name: Sam Example
+headline: recently graduated software engineer
+location: Tunis, Tunisia
+timezone: UTC+1
+report_to: ''
+experience:
+  years: 2
+  summary_phrase: 2 years of freelance full-stack work
+  internships: 3
+employment_types:
+- employee
+- contractor
+mention_contractor_ok: true
+pay_floor:
+  amount: 1500
+  currency: EUR
+  period: month
+seniority:
+  accept:
+  - junior
+  - mid
+  - senior
+  senior_penalty: true
+  drop:
+  - lead
+  - staff
+  - principal
+languages:
+- name: English
+  level: fluent
+- name: French
+  level: fluent
+  plus_signals:
+  - french
+  - français
+  - francophone
+  - french-speaking
+  plus_tlds:
+  - .fr
+  - .be
+  - .lu
+  - .ch
+- name: Arabic
+  level: native
+links:
+  github: https://github.com/example-dev
+  linkedin: https://linkedin.com/in/example-dev
+  portfolio_url: ''
+work_samples:
+- url: https://shop.example.com
+  label: e-commerce store with an admin panel
+  tags:
+  - react
+  - typescript
+  - node.js
+  - postgresql
+  - web
+skills:
+  languages:
+  - name: Python
+  - name: Go
+    aliases:
+    - golang
+  - name: TypeScript
+    aliases:
+    - ts
+  - name: JavaScript
+    aliases:
+    - js
+    - es6
+    - ecmascript
+  - name: Java
+  - name: C
+  - name: SQL
+  web_mobile:
+  - name: React
+    aliases:
+    - react.js
+    - reactjs
+  - name: React Native
+  - name: Node.js
+    aliases:
+    - nodejs
+    - node
+  - name: Express
+    aliases:
+    - express.js
+    - expressjs
+  - name: Angular
+  - name: Spring Boot
+    aliases:
+    - spring
+  - name: REST APIs
+    aliases:
+    - rest
+    - restful
+    - rest api
+    - rest apis
+  data_infra:
+  - name: PostgreSQL
+    aliases:
+    - postgres
+  - name: MongoDB
+    aliases:
+    - mongo
+  - name: Docker
+  - name: Nginx
+  - name: Git
+  - name: Linux
+  ai_ml:
+  - name: PyTorch
+  - name: TensorFlow
+  - name: CNNs
+    aliases:
+    - cnn
+    - convolutional neural network
+  - name: Transformers
+    aliases:
+    - transformer
+  - name: deep learning
+  audio_ml:
+  - name: Librosa
+  - name: Pedalboard
+  - name: spectral analysis
+    aliases:
+    - spectrogram
+    - dsp
+  - name: audio source separation
+    aliases:
+    - source separation
+projects:
+- name: Synth parameter inversion
+  url: https://github.com/example-dev/synth
+  tags:
+  - audio
+  - pytorch
+certifications: []
+adjacent_roles:
+- qa engineer
+- qa automation
+- quality assurance
+- test automation
+- automation tester
+- sdet
+- software tester
+- test engineer
+- qa analyst
+- data analyst
+- analytics engineer
+- bi developer
+- bi analyst
+- bi engineer
+- bi
+- business intelligence
+- power bi
+- technical support engineer
+- support engineer
+- application support
+- production support
+- solutions engineer
+- solution engineer
+- integration engineer
+- integrations engineer
+- implementation engineer
+- system administrator
+- systems administrator
+- sysadmin
+- it administrator
+- it support
+- it specialist
+- it engineer
+- it technician
+- network administrator
+- linux administrator
+target_roles:
+  web:
+  - frontend
+  - front-end
+  - backend
+  - back-end
+  - full-stack
+  - fullstack
+  - full stack
+  - web developer
+  - software engineer
+  - software developer
+  - react developer
+  - node developer
+  - typescript developer
+  - javascript developer
+  - go developer
+  - golang developer
+  - python developer
+  - java developer
+  - spring developer
+  mobile:
+  - mobile developer
+  - mobile engineer
+  - react native
+  cloud_devops:
+  - devops
+  - cloud engineer
+  - platform engineer
+  - site reliability
+  - sre
+  - infrastructure engineer
+  ai_data:
+  - ml engineer
+  - machine learning
+  - ai engineer
+  - deep learning
+  - data engineer
+  - data scientist
+  - mlops
+  - computer vision
+  - audio ml
+  - speech
+  - applied scientist
+onboarded: true
+search_for: jobs
+home:
+  city: Tunis
+  country: Tunisia
+  country_code: TN
+  timezone: Africa/Tunis
+  utc_offset: 1
+  regions:
+  - emea
+  - africa
+  - mena
+work_modes:
+- remote
+onsite_places: []
+work_rights: []
+field:
+  name: software engineering
+  tech: true
+cold_role: software engineer
+cold_about: remote engineering roles
+skills_fallback: full-stack web development
+bonus:
+  label: audio/music/creative tech
+  points: 10
+  signals:
+  - audio
+  - music
+  - sound
+  - speech
+  - voice
+  - podcast
+  - dsp
+  - synth
+  - synthesizer
+  - plugin
+  - vst
+  - daw
+  - streaming music
+  - creative tools
+  - creative tech
+  - generative audio
+  - acoustic
+  line: 'Audio is close to my heart: I built an audio ML project with PyTorch.'
+  link: https://github.com/example-dev/synth
+  link_label: Audio ML project
+match_uppercase_it: true
+generic_role_words:
+- engineer
+- developer
+- programmer
+- swe
+relevant_title_words:
+- engineer
+- engineering
+- developer
+- programmer
+- devops
+- sre
+- software
+- full stack
+- full-stack
+- fullstack
+- frontend
+- front-end
+- front end
+- backend
+- back-end
+- back end
+- mobile
+- ios
+- android
+- machine learning
+- data scientist
+- data engineer
+- mlops
+- web dev
+- architect
+- ml
+- ai
+- llm
+- python
+- golang
+- typescript
+- javascript
+- react
+- node
+- java
+- cloud
+- platform
+- infrastructure
+- site reliability
+- entwickler
+- développeur
+- developpeur
+- ingénieur
+- ingenieur
+exclude_title_regex: \b(sales|account (?:executive|manager)|business development|recruit\w*|talent acquisition|marketing|customer
+  (?:success|support|service)(?! engineer)|(?<!it )(?<!technical )support (?:agent|specialist|representative)|copywriter|content
+  writer|accountant|bookkeep\w*|paralegal|legal counsel|nurse|teacher|tutor|transcri\w*|data entry|mechanical|civil|structural|chemical|electrical|hvac|manufacturing|field
+  service|hardware design|pcb|biomedical|clinical|sales engineer|solutions? consultant|annotator|ai trainer|rater|evaluator)\b
+internship: {}

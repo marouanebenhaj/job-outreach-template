@@ -1,0 +1,19 @@
+Subject: {cold_role}, open to roles at {company}
+
+Hi {first_name_or_team},
+
+I'm a {headline} based in {location} ({timezone}), with {experience}, mostly in {matched_skills}. I'm writing in case {company} has room for another {cold_role}, now or later.
+
+{job_detail}
+
+{extra_line}
+
+{contractor_line} My CV is attached.
+
+If there's a fit, I'd be glad to talk.
+
+Best regards,
+{my_name}
+{links}
+
+{opt_out}

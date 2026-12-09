@@ -1,0 +1,10 @@
+Subject: Re: {original_subject}
+
+Hi {first_name_or_team},
+
+One last note from me about {about} at {company}. If the timing isn't right, no problem at all. If something opens up later, I'd be glad to hear from you.
+
+Thanks for your time,
+{my_name}
+
+{opt_out}

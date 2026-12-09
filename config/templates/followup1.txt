@@ -1,0 +1,10 @@
+Subject: Re: {original_subject}
+
+Hi {first_name_or_team},
+
+Just following up on my email below about {about} at {company}. I'm still very interested and available to start soon. Happy to share more about my work if useful.
+
+Best regards,
+{my_name}
+
+{opt_out}

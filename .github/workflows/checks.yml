@@ -1,0 +1,32 @@
+# Tests + secret scan on every push / pull request to main (not for the pipeline's own exports commits).
+name: checks
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["exports/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # only for the scanner's literal-value check (is the real password anywhere in the repo?); never printed
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Secret scan (whole repo)
+        run: python scripts/check_secrets.py --all
+      - name: Tests
+        run: python -m pytest -q

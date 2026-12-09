@@ -1,0 +1,46 @@
+# --- secrets: NEVER commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+token*.json
+client_secret*.json
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- local caches / scratch ---
+.cache/
+data/http_cache/
+*.log
+*.tmp
+
+# --- originals kept outside the repo layout (your CV is committed as assets/cv.pdf in YOUR private repo) ---
+/*.pdf
+/*.docx
+/answers.txt
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# NOTE: exports/ (tracker, drafts, sent .eml) IS committed on main on purpose (full outreach history).
+
+# jobs.db lives on the separate `data` branch (single force-pushed commit), NOT on main. See scripts/db_branch.py.
+data/jobs.db
+data/*.db-journal
+
+# Phase 7: dry-run and --test-to copies are local only (live copies in exports/sent/ ARE committed)
+exports/dry_run/
+exports/test_sent/

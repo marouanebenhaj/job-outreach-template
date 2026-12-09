@@ -1,0 +1,114 @@
+# Pipeline settings. Every key is documented in CLAUDE.md -> "Config reference".
+# Secrets are NEVER stored here: they come from env vars (GitHub Secrets / local .env).
+
+# Your time zone, city and country are in config/profile.yaml (home), not here.
+
+fetch:
+  max_job_age_days: 30               # don't store jobs posted earlier than this
+  prune_after_days: 60               # delete jobs older than this unless linked to a contact/sent email
+  remotive_enabled: false            # documented-API exception to robots.txt: OFF until YOU approve it in onboarding
+  request_delay_seconds: [1, 3]      # random polite delay between HTTP requests
+  cache_ttl_hours: 12                # reuse cached HTTP responses within this window
+  description_max_chars: 6000        # job descriptions stored as plain text, truncated (keeps jobs.db small); emails extracted before truncation
+  user_agent: "job-outreach-bot/0.1 (personal job search; contact via GitHub repo owner)"
+
+filter:
+  keep_scopes: [worldwide, emea, africa, europe_tz, eligible, local]   # see src/filter.py
+  country_restricted_policy: contractor_only   # country-restricted jobs are emailed only if contractors are accepted
+  review_country_restricted: true    # true: the others go to exports/country_restricted.csv; false: dropped, no file
+  unknown_scope_min_score: 70        # keep 'unknown' scope only at/above this score (flagged)
+  # pay floor: profile.yaml pay_floor (and internship.pay_floor). Filter only, never mentioned in emails.
+  senior_score_penalty: 10           # senior roles kept, but scored lower (2 yrs experience)
+  fx_to_eur: {}                      # optional overrides of built-in FX rates used for the pay floor, e.g. {USD: 0.92}
+
+companies:
+  cold_min_score: 55                 # companies without a kept job get a cold email only at/above this score (manual ones always)
+  small_company_max_size: 200        # general addresses (info@/hello@) only at or below this size; never above
+  min_tech_terms: 2                  # remoteintech profiles need >= this many concrete tech terms (software_check.py)
+  remoteintech:
+    enabled: true
+    url: https://codeload.github.com/remoteintech/remote-jobs/tar.gz/refs/heads/main   # one tarball, ISC license
+    refresh_hours: 168               # weekly
+    keep_regions: [worldwide, emea, europe, africa]   # remoteintech 'region' values we keep
+  yc:
+    enabled: true
+    url: https://yc-oss.github.io/api/companies/hiring.json   # unofficial export of YC's public directory
+    refresh_hours: 72
+    remote_with_regions: [Europe, Middle East and North Africa, Africa]   # 'Remote'/'Partly Remote' counts only with these
+
+contacts:
+  max_websites_per_run: 80           # company sites crawled per run (5 pages max each, robots + 1-3 s delay) - user 2026-11-30
+  max_crawl_minutes: 30              # hard time cap for the crawl; the rest waits for the next run
+  website_recheck_days: 30           # re-crawl a site without a contact at most this often
+  website_paths: [/careers, /jobs, /contact, /about, /team]   # own pages only, stop at the first page with an address
+  manual_contacts_csv: config/manual_contacts.csv
+  contact_targets_top_n: 25          # weekly exports/contact_targets.csv
+  contact_targets_weekday: 0         # 0 = Monday
+
+enrich:
+  stale_profile_years: 3             # remoteintech profiles older than this get their homepage checked
+  homepage_recheck_days: 30
+  max_homepage_checks_per_run: 150
+
+verify:
+  mx_recheck_days: 14                # reuse a found MX record this long; failures are re-checked every run
+  dns_timeout_seconds: 5             # per lookup; a timeout means "retry next run", never a rejection
+  fallback_nameservers: [1.1.1.1, 8.8.8.8]   # public resolvers, used only when the system resolver errors
+
+run:                                 # daily workflow = two jobs (user 2026-11-30), built in Phase 9
+  prepare_timeout_minutes: 60        # job "prepare": check-replies, fetch, filter, companies, contacts, enrich, verify, draft
+  prepare_warn_minutes: 45           # report a warning when "prepare" takes longer than this
+  send_timeout_minutes: 120          # job "send" (runs only after prepare succeeds): check-replies, send, followup, report
+
+sending:
+  daily_new_emails_initial: 15       # first 2 weeks of live sending
+  daily_new_emails_after: 20
+  daily_new_emails_max: 25           # hard ceiling, never exceeded
+  ramp_up_days: 14
+  delay_seconds: [60, 180]           # random wait between emails
+  send_time_cap_minutes: 100         # stop sending after this long; the rest stays queued for the next sending day
+  send_weekdays: [0, 1, 2, 3]        # Mon-Thu (0 = Monday)
+  followups_count_toward_cap: true   # follow-ups sent after new emails, within the same cap
+  max_active_sequences_per_domain: 1
+  smtp_host: smtp.gmail.com
+  smtp_port: 465                     # SSL
+  live_requires_github_actions: true # real sending only inside the workflow (DRY_RUN=false); local runs are dry
+  respect_morning_windows: true      # send each email in the recipient's morning (likely region, see sender.py)
+  morning_windows_utc:               # [start_hour, end_hour) in UTC; region unknown -> europe
+    europe: [6, 10]                  # 07-11 CET / 08-12 EET
+    americas: [13, 17]               # 08-12 US Eastern (winter)
+    asia_pacific: [3, 7]             # 08:30-12:30 India
+
+followups:                           # Phase 8: `followup` creates the drafts, `send` sends them after new emails
+  fu1_business_days_after_initial: 6
+  fu2_business_days_after_fu1: 10
+  reserved_slots_per_day: 5          # keep up to N of the daily cap for due follow-ups (user 2026-12-09; 0 = new emails first)
+
+report:                              # Phase 10: one report a day (user 2026-12-09)
+  email: live_only                   # live_only = file only while DRY_RUN is not false (user 2026-12-09); always / never
+  afternoon_hour_utc: 12             # sending days: the send run starting at/after this hour writes the report
+
+replies:                             # Phase 8: `check-replies` (IMAP, read-only, same App Password)
+  imap_host: imap.gmail.com
+  imap_port: 993
+  mailbox: INBOX
+
+kill_switches:
+  bounce_rate_max: 0.03              # over the last N emails
+  bounce_window: 50
+  max_consecutive_smtp_errors: 3
+  bounce_min_sample: 20              # the bounce-rate switch needs at least this many live emails
+
+drafts:
+  ai_line_enabled: false             # optional AI line, job_initial emails only (never cold); off = rule-based only
+  ai_line_provider: gemini           # gemini only (user 2026-11-30); groq is blocked in code (its policy bans solicitations)
+  ai_line_groq_model: openai/gpt-oss-20b
+  ai_line_gemini_model: gemini-flash-lite-latest
+  ai_line_max_words: 30              # longer -> rejected -> rule-based line
+  ai_line_max_post_chars: 2500       # only this much PUBLIC post/company text is sent; never contact data
+  ai_line_timeout_seconds: 20        # any error / timeout / 429 quota -> rule-based line
+
+email:
+  max_words: 150
+  attach_cv: assets/cv.pdf           # attached to the INITIAL email only (user 2026-11-30)
+  footer_opt_out: "If this isn't relevant, just reply and I won't follow up."

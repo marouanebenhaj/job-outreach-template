@@ -1,0 +1,19 @@
+Subject: Internship at {company}?
+
+Hi {first_name_or_team},
+
+I'm a {headline} based in {location}, with experience in {matched_skills}. I'm writing to ask whether {company} could take an intern, now or later. {internship_line}
+
+{job_detail}
+
+{extra_line}
+
+My CV is attached.
+
+If there's a fit, I'd be glad to talk.
+
+Best regards,
+{my_name}
+{links}
+
+{opt_out}

@@ -1,0 +1,78 @@
+# Job sources. Each was checked on 2026-11-28: endpoint, robots.txt and terms (see config/source_registry.yaml).
+# Field-specific values (himalayas queries, jobicy industries, wwr feeds, *_categories) are set by the onboarding
+# skill for YOUR field; to add new sources use the find-job-sources skill. `tech_only: true` = used only when
+# profile field.tech is true.
+# All requests go through src/http_client.PoliteSession (clear User-Agent, robots.txt enforced with
+# wildcard support, random 1-3 s delay, on-disk cache, 429/Retry-After respected).
+# NEVER add LinkedIn, Indeed, Glassdoor or Welcome to the Jungle.
+
+remotive:
+  # EXCEPTION (each user decides during onboarding; OFF until they say yes): remotive.com/robots.txt says 'Disallow: /api/*', but Remotive's
+  # official public API documentation explicitly grants developers access to this endpoint. We use ONLY the
+  # documented endpoint below (never the website), once a day, with attribution. On/off switch:
+  # settings.yaml -> fetch.remotive_enabled.
+  enabled_setting: remotive_enabled
+  url: https://remotive.com/api/remote-jobs
+  robots_exception_prefix: https://remotive.com/api/remote-jobs   # the only URL prefix the exception covers
+  max_requests_per_day: 4         # Remotive's documented maximum
+  min_hours_between_runs: 20      # we only need it once a day
+  prefilter_categories: [Software Development, DevOps / Sysadmin, Data and Analytics]   # others need a matching title (onboarding: categories for your field)
+  attribution: "Link back to the Remotive job URL AND mention Remotive as the source. Max 4 requests/day. Jobs delayed 24 h."
+
+remoteok:
+  enabled: true
+  url: https://remoteok.com/api
+  prefiltered: false          # all categories: keep software titles only
+  attribution: "Link back (follow link) to the Remote OK job URL and mention Remote OK as the source. Don't use their logo."
+
+himalayas:
+  enabled: true
+  url: https://himalayas.app/jobs/api/search
+  country: ""                 # empty = profile home.country_code (jobs open to applicants in your country)
+  prefiltered: false
+  # Page 1 only (robots.txt disallows '/jobs*&page='). Max 20 results each.
+  # One request per query. Empty = built from your profile target_roles (max 18). Onboarding may set them.
+  queries: []
+  attribution: "Show a visible link to the job on Himalayas; use applicationLink unchanged; don't pass jobs to other boards/aggregators."
+
+jobicy:
+  enabled: true
+  url: https://jobicy.com/api/jobs
+  industries: [engineering, data-science]   # onboarding: Jobicy industry slugs for your field
+  count: 100
+  max_pages: 5
+  prefiltered: false
+  attribution: "Clearly credit Jobicy with a direct link to the source; apply via the job URL from the feed."
+
+arbeitnow:
+  enabled: true
+  url: https://www.arbeitnow.com/api/job-board-api
+  max_pages: 3                # 300 jobs/page, newest first; only remote=true kept
+  prefiltered: false
+  attribution: "Free public API, don't abuse; link back appreciated. Commercial use needs a paid agreement (this is personal use)."
+
+wwr:
+  enabled: true
+  prefiltered: false          # feeds also carry other roles: the title check (profile roles) applies
+  # onboarding: the WWR category feeds for your field (https://weworkremotely.com/categories)
+  feeds:
+    - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss
+  attribution: "Attribute the links back to We Work Remotely."
+
+workingnomads:
+  enabled: true
+  url: https://www.workingnomads.com/api/exposed_jobs/
+  prefilter_categories: [Development]   # onboarding: categories trusted for your field; others need a matching title
+  attribution: "No explicit rule; we link back to the Working Nomads job URL."
+
+hn:
+  enabled: true
+  tech_only: true             # 'Who is hiring?' threads are tech jobs
+  search_url: https://hn.algolia.com/api/v1/search_by_date
+  max_threads: 2
+  prefiltered: false
+  attribution: "Public HN Algolia API. Job URL is the HN comment permalink."

@@ -1,0 +1,46 @@
+# TEST FIXTURE: a fictional data student in Toronto looking for internships (no real person).
+onboarded: true
+search_for: internships
+name: "Jordan Example"
+headline: "computer science student"
+location: "Toronto, Canada"
+timezone: "ET"
+report_to: ""
+home: {city: Toronto, country: Canada, country_code: CA, timezone: America/Toronto, utc_offset: -5, regions: [north_america, americas]}
+work_modes: [remote, hybrid]
+onsite_places: [Toronto]
+work_rights: []
+field: {name: data analysis, tech: true}
+target_roles:
+  data: [data analyst, data science, data intern, analytics]
+adjacent_roles: []
+relevant_title_words: [data, analytics, analyst]
+exclude_title_words: [sales]
+cold_role: "data intern"
+cold_about: "data roles"
+skills_fallback: "data analysis"
+experience: {years: 0, summary_phrase: "course and personal projects in data analysis"}
+employment_types: [employee]
+mention_contractor_ok: false
+pay_floor: {amount: 0, currency: CAD, period: month}
+seniority: {accept: [intern, junior], drop: [senior, lead]}
+internship:
+  school: "University of Example"
+  degree: "a BSc in Computer Science"
+  graduation: "June 2028"
+  length: "4 months"
+  start: "in May 2027"
+  for_credit: true
+  unpaid_ok: false
+  headline: "third-year computer science student"
+  cold_about: "a data internship with your team"
+  pay_floor: {amount: 0, currency: CAD, period: month}
+languages: [{name: English, level: native}]
+links: {github: "https://github.com/example-student"}
+work_samples: []
+skills:
+  data:
+    - {name: Python}
+    - {name: SQL}
+    - {name: pandas}
+bonus: {}

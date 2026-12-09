@@ -1,0 +1,31 @@
+Subject: [job-outreach] {date}: {sent_total} sent, {replies_total} replies{subject_flags}
+
+Daily run {date} ({mode}). prepare: {prepare_minutes} min, send: {send_minutes} min.
+{alerts_block}
+
+NEEDS YOUR ATTENTION
+{attention_block}
+
+REPLIES, BOUNCES, OPT-OUTS
+{replies_block}
+
+EMAILS SENT TODAY
+{sent_block}
+
+JOBS
+{jobs_block}
+
+COMPANIES
+{companies_block}
+
+CONTACTS
+{contacts_block}
+
+NEXT SENDING DAY ({next_send_day})
+{queue_block}
+
+Latest commit: {commit_url}
+Tracker: {tracker_url}
+Run log: {run_url}
+
+(Automated report from the job-outreach pipeline. The reply checker ignores this email.)

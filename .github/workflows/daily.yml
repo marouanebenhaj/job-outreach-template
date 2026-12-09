@@ -1,0 +1,124 @@
+# Daily job-outreach pipeline (Phase 9). Docs: CLAUDE.md section 3 + README "GitHub Actions".
+#
+# Scheduled runs (UTC) - they only run when the repo variable SCHEDULE_ENABLED is 'true':
+#   04:30 every day     prepare: check-replies, fetch, filter, companies, enrich, contacts, verify, draft
+#   06:05 Mon-Thu       send (morning: Europe + Asia-Pacific windows): check-replies, followup, send, report
+#   13:05 Mon-Thu       send (afternoon: Americas window), same steps; both send runs share the daily cap
+# A send run only sends when today's prepare finished ok and its own check-replies worked (src/pipeline.py).
+# Manual: Actions -> daily -> Run workflow -> stage all / prepare / send (works even if SCHEDULE_ENABLED is off).
+# Real emails only with repo variable DRY_RUN=false (and PAUSED not true). Anything else = dry run.
+name: daily
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "5 6 * * 1-4"
+    - cron: "5 13 * * 1-4"
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Which part to run"
+        type: choice
+        options: [all, prepare, send]
+        default: all
+
+# One run at a time: the DB on branch `data` is pulled at the start and force-pushed at the end of each job.
+concurrency:
+  group: jobsearch-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write        # commit exports/ to main, force-push the DB to branch `data`
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: utf-8
+  GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+  GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+  DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+  PAUSED: ${{ vars.PAUSED || 'false' }}
+
+jobs:
+  prepare:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '30 4 * * *' && vars.SCHEDULE_ENABLED == 'true')
+      || (github.event_name == 'workflow_dispatch' && inputs.stage != 'send')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60          # settings.yaml run.prepare_timeout_minutes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Git identity
+        run: |
+          git config user.name "job-outreach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Secret scan (whole repo)
+        run: python scripts/check_secrets.py --all
+      - name: Restore DB from branch data
+        id: pull
+        run: python scripts/db_branch.py pull
+      - name: Run prepare stage
+        run: python -m src.main run-all --stage prepare
+      - name: Commit exports
+        if: always() && steps.pull.outcome == 'success'
+        run: |
+          bash scripts/commit_exports.sh "pipeline: prepare $(date -u +%F)"
+      - name: Save DB to branch data
+        if: always() && steps.pull.outcome == 'success'
+        run: python scripts/db_branch.py push
+      - name: Weekly DB backup? (Mondays)
+        id: weekly
+        if: always() && steps.pull.outcome == 'success'
+        run: |
+          if [ "$(date -u +%u)" = "1" ] && [ -f data/jobs.db ]; then echo "name=jobs-db-$(date -u +%F)" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload weekly DB backup
+        if: always() && steps.weekly.outputs.name != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.weekly.outputs.name }}
+          path: data/jobs.db
+          retention-days: 90
+          if-no-files-found: error
+
+  send:
+    needs: prepare
+    if: >-
+      always() && (needs.prepare.result == 'success' || needs.prepare.result == 'skipped') && (
+        (github.event_name == 'schedule' && github.event.schedule != '30 4 * * *' && vars.SCHEDULE_ENABLED == 'true')
+        || (github.event_name == 'workflow_dispatch' && inputs.stage != 'prepare'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120         # settings.yaml run.send_timeout_minutes (sending itself stops at 100 min)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Git identity
+        run: |
+          git config user.name "job-outreach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Restore DB from branch data
+        id: pull
+        run: python scripts/db_branch.py pull
+      - name: Run send stage
+        run: python -m src.main run-all --stage send
+      # always(): emails already sent MUST be recorded, or the next run would send them again
+      - name: Commit exports
+        if: always() && steps.pull.outcome == 'success'
+        run: |
+          bash scripts/commit_exports.sh "pipeline: send $(date -u +'%F %H:%M') UTC"
+      - name: Save DB to branch data
+        if: always() && steps.pull.outcome == 'success'
+        run: python scripts/db_branch.py push

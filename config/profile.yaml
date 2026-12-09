@@ -1,0 +1,88 @@
+# Your profile. The onboarding skill (.claude/skills/onboarding) fills this in with you; you can edit it any time.
+# RULE: emails may only claim skills listed under `skills`. Add a skill only if you really have it.
+# RULE: pay is a FILTER ONLY. It is never mentioned in an email.
+
+onboarded: false                    # onboarding sets this to true when the profile is complete
+
+search_for: jobs                    # jobs | internships | both
+
+name: ""                            # sign-off name in emails
+headline: ""                        # e.g. "software engineer", "chartered accountant", "recently graduated nurse"
+location: ""                        # as written in emails, e.g. "Lyon, France"
+timezone: ""                        # as written in emails, e.g. "CET" or "UTC+1"
+report_to: ""                       # empty = same as the GMAIL_ADDRESS secret (daily report, alerts, --test-to)
+
+home:
+  city: ""
+  country: ""                       # in English, e.g. "France"
+  country_code: ""                  # ISO 2 letters, e.g. "FR"
+  timezone: ""                      # IANA name, e.g. "Europe/Paris" (dates, sending days)
+  utc_offset: 0                     # standard offset in hours, e.g. 1
+  regions: []                       # regions that contain you: emea, europe, eu, uk, dach, nordics, africa, mena,
+                                    # us, north_america, americas, latam, apac, asia
+
+work_modes: [remote]                # any of: remote, hybrid, onsite
+onsite_places: []                   # cities/countries accepted for on-site or hybrid work, e.g. [Lyon, Villeurbanne]
+work_rights: []                     # other countries where you may legally work, e.g. [Canada]
+
+field:
+  name: ""                          # e.g. "software engineering", "accounting", "nursing"
+  tech: false                       # true for software / IT / data: enables tech-only sources and company lists
+
+# Which job titles are relevant. Onboarding builds these from your answers.
+target_roles: {}                    # groups of titles, e.g. {accounting: [accountant, staff accountant]}
+adjacent_roles: []                  # close titles you'd also take (scored a bit lower)
+relevant_title_words: []            # broad words that make a title relevant, e.g. [accountant, audit]
+generic_role_words: []              # broad words that earn a neutral role score, e.g. [engineer, developer]
+exclude_title_words: []             # titles with these words are never relevant, e.g. [sales, recruiter]
+exclude_title_regex: ""             # advanced: one regex, same effect as exclude_title_words
+match_uppercase_it: false           # true: an uppercase "IT" in a title counts (IT Support, IT Administrator)
+company_exclude_words: []           # non-tech fields: companies whose blurb has these words are skipped
+
+cold_role: ""                       # how cold emails name you, e.g. "accountant" ("room for another accountant")
+cold_about: ""                      # follow-ups of cold emails: "about <this>", e.g. "accounting roles"
+skills_fallback: ""                 # used when no skill matches a post, e.g. "financial reporting"
+
+experience:
+  years: 0
+  summary_phrase: ""                # e.g. "4 years in audit and financial reporting"
+
+employment_types: [employee]        # employee, contractor (both = say contractor work is fine)
+mention_contractor_ok: false
+
+pay_floor:                          # FILTER ONLY: skip jobs that clearly pay less. amount 0 = no floor.
+  amount: 0
+  currency: EUR
+  period: month                     # hour, day, week, month, year
+
+seniority:
+  accept: [junior, mid, senior]
+  drop: [lead, staff, principal]    # titles with these words are dropped
+
+internship:                         # only when search_for is internships or both
+  school: ""
+  degree: ""
+  graduation: ""                    # e.g. "June 2028"
+  length: ""                        # e.g. "6 months"
+  start: ""                         # e.g. "in February 2027"
+  for_credit: false
+  unpaid_ok: false
+  headline: ""                      # e.g. "third-year accounting student"
+  cold_about: ""                    # e.g. "an internship with your finance team"
+  pay_floor: {amount: 0, currency: EUR, period: month}
+
+languages: []                       # e.g. - {name: French, level: native, plus_signals: [french, français], plus_tlds: [.fr, .be]}
+                                    # plus_signals / plus_tlds: mention "I'm also fluent in French" for matching companies
+
+links:
+  github: ""
+  linkedin: ""
+  portfolio_url: ""
+  other: {}                         # extra named links, e.g. {Behance: "https://..."}
+
+work_samples: []                    # first entry is linked in every email: - {url: "https://...", label: "<= 8 words"}
+
+# Confirmed, claimable skills, grouped. `aliases` are only used to recognise them in job posts.
+skills: {}                          # e.g. {accounting: [{name: IFRS}, {name: SAP, aliases: [sap s/4hana]}]}
+
+bonus: {}                           # optional special interest: {label, points, signals: [...], line, link, link_label}

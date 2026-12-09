@@ -1,0 +1,40 @@
+# TEST FIXTURE: a fictional accountant in Lyon who wants on-site or hybrid work (no real person).
+onboarded: true
+search_for: jobs
+name: "Camille Exemple"
+headline: "chartered accountant"
+location: "Lyon, France"
+timezone: "CET"
+report_to: ""
+home: {city: Lyon, country: France, country_code: FR, timezone: Europe/Paris, utc_offset: 1, regions: [emea, europe, eu]}
+work_modes: [onsite, hybrid]
+onsite_places: [Lyon, Villeurbanne]
+work_rights: []
+field: {name: accounting, tech: false}
+target_roles:
+  accounting: [accountant, comptable, staff accountant, financial accountant]
+adjacent_roles: [auditor, audit associate, payroll specialist]
+relevant_title_words: [accountant, accounting, comptable, audit]
+generic_role_words: []
+exclude_title_words: [sales, recruiter, intern]
+company_exclude_words: [staffing agency]
+cold_role: accountant
+cold_about: "accounting roles"
+skills_fallback: "financial reporting"
+experience: {years: 4, summary_phrase: "4 years in audit and financial reporting"}
+employment_types: [employee]
+mention_contractor_ok: false
+pay_floor: {amount: 30000, currency: EUR, period: year}
+seniority: {accept: [junior, mid, senior], drop: [lead, director]}
+internship: {}
+languages:
+  - {name: French, level: native}
+  - {name: English, level: fluent}
+links: {linkedin: "https://linkedin.com/in/example-accountant"}
+work_samples: []
+skills:
+  accounting:
+    - {name: IFRS}
+    - {name: SAP, aliases: [sap s/4hana]}
+    - {name: Excel}
+bonus: {}

@@ -1,0 +1,19 @@
+Subject: Application: {role}
+
+Hi {first_name_or_team},
+
+I'd like to apply for the {role} role at {company}. I'm a {headline} based in {location} ({timezone}), with {experience}, mostly in {matched_skills}.
+
+{job_detail}
+
+{extra_line}
+
+{contractor_line} My CV is attached.
+
+Would you be open to a short call?
+
+Best regards,
+{my_name}
+{links}
+
+{opt_out}
